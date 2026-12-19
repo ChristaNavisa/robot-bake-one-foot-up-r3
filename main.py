@@ -15,6 +15,10 @@ def main():
     out = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if not out:
         out = "/output" if os.path.isdir("/output") else os.getcwd()
+    with open(src, "rb") as fh:
+        head = fh.read(3)
+    if head != b"\xff\xd8\xff":
+        raise SystemExit("entry.jpg is not a JPEG picture")
     os.makedirs(out, exist_ok=True)
     shutil.copyfile(src, os.path.join(out, "entry.png"))
 
